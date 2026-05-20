@@ -16,16 +16,16 @@ const Home = () => {
         else{
             setToken(token);
             setIsProgress(true);
-            callApi("GET", apibaseurl + "/user/uinfo", null, null, loadRBAC, token);
+            callApi("GET", apibaseurl + "/authservice/uinfo", null, null, loadUinfo, token);
         }
     }, []);
 
-    function loadRBAC(res){
+    function loadUinfo(res){
         setIsProgress(false);
         if(res.code != 200)
             return;
         setFullname(res.fullname);
-        setMenuList(res.menulist || []);
+        setMenuList(res.menulist);
     }
 
     function logout(){
@@ -46,7 +46,7 @@ const Home = () => {
                 <div className='home-menus'>
                     <ul>
                         {menuList.map((m)=>(
-                            <li><img src={imgurl + m.micon} alt='' />{m.menu}</li>
+                            <li><img src={imgurl + m.icon} alt='' />{m.menu}</li>
                         ))}
                     </ul>
                 </div>

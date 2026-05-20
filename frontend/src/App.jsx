@@ -79,7 +79,7 @@ const App = () => {
             return;
 
         setIsProgress(true);
-       callApi("POST", apibaseurl + "/user/signin", signinData, null, signinResponseHandler);
+        callApi("POST", apibaseurl + "/authservice/signin", signinData, null, signinResponseHandler);
     }
 
     function signup(){
@@ -89,7 +89,7 @@ const App = () => {
             return;
 
         setIsProgress(true);
-        callApi("POST", apibaseurl + "/user/signup", signupData, null, signupResponseHandler);
+        callApi("POST", apibaseurl + "/authservice/signup", signupData, null, signupResponseHandler);
     }
 
     function signinResponseHandler(res){
